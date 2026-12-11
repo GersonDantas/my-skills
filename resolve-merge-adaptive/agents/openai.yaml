@@ -1,0 +1,6 @@
+interface:
+  display_name: "Resolver merge por risco"
+  short_description: "Conduz merges rápidos ou profundos com validação"
+
+policy:
+  allow_implicit_invocation: true

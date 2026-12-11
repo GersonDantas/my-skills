@@ -24,15 +24,18 @@ They do not replace project rules or the decisions of the people working on a pr
 | I want to understand a topic gradually | [`explain-in-steps`](./explain-in-steps/SKILL.md) | Presents one idea at a time while letting me advance, revisit, skip, or combine steps. | Keeps the explanation manageable while I build the basics. |
 | I want to investigate a problem together | [`interactive-session`](./interactive-session/SKILL.md) | Keeps the conversation to one point and 5–10 readable lines at a time, recording confirmed decisions as numbered definitions. Its default response language is Brazilian Portuguese unless requested otherwise. Original author: [Sidnei Araújo Júnior](https://github.com/sidnei-junior). English translation: Gerson Dantas. | Helps recover context, clarify expected behavior, and settle decisions before planning or implementation. |
 | I need to see a flow or concept | [`show-me`](./show-me/SKILL.md) | Uses diagrams, code sketches, and other visuals at the chosen depth. | Makes relationships and alternatives easier to discuss. |
+| I need a scrollable presentation | [`apresentacao-html`](./apresentacao-html/SKILL.md) | Builds a readable HTML presentation with a concise view and optional detail page. | Makes proposals easy to read and share on a phone. |
+| I need slides with speaker notes | [`apresentacao-com-roteiro`](./apresentacao-com-roteiro/SKILL.md) | Builds HTML slides with a synchronized presenter view and speaking script. | Keeps the audience view and talking points in step. |
 | I want to test an idea before building it | [`grill-me`](./grill-me/SKILL.md) | Interviews me about a plan, one question at a time, with a recommended answer. | Surfaces open decisions and dependencies early. |
 | I want to learn a topic across sessions | [`teach`](./teach/SKILL.md) | Maintains a learning mission, resources, lessons, and learning records in a workspace. | Preserves continuity and creates material I can revisit. |
 | I need a commit message | [`commit-message-copy`](./commit-message-copy/SKILL.md) | Writes a short Git-style message from the change. | Saves time and makes the history easier to scan. |
 | I am building a project across several PRs | [`construir-projeto-em-prs`](./construir-projeto-em-prs/SKILL.md) | Splits work into verifiable increments, coordinates agents, and routes each PR through independent review and authorized integration. | Keeps delivery, evidence, dependencies, and approvals visible across the project. |
-| I found a bug and want to prove it | [`test-proof`](./test-proof/SKILL.md) | Defines the expected behavior and writes the smallest test that fails for the right reason. | Establishes evidence of the defect before changing production code. |
+| I found a bug and want to check it | [`test-proof`](./test-proof/SKILL.md) | Reproduces a reported symptom with the smallest useful test or UI scenario and classifies the observed result. | Separates a demonstrated defect from an inconclusive or blocked attempt before changing production code. |
 | I am reviewing a PR or MR | [`review-proof-inline`](./review-proof-inline/SKILL.md) | Reviews behavior and complexity, verifies findings, and handles proofs and inline comments through separate approval steps. | Helps prevent unsupported findings or comments published before triage. |
 | The PR or MR changes Go code | [`review-go-proof-inline`](./review-go-proof-inline/SKILL.md) | Adds Go-specific criteria to the general review workflow. | Checks contracts, concurrency, errors, and tests without treating style preferences as bugs. |
 | A merge has conflicts | [`resolve-conflicts`](./resolve-conflicts/SKILL.md) | Plans the resolution, combines compatible changes, and validates the result. | Reduces the chance of discarding behavior from either branch. |
 | I am resolving MR conflicts in a worktree | [`resolve-mr-conflicts`](./resolve-mr-conflicts/SKILL.md) | Records decisions, preserves target-branch behavior, and runs focused checks. | Keeps the resolution auditable and separate from unrelated changes. |
+| I need to choose merge depth | [`resolve-merge-adaptive`](./resolve-merge-adaptive/SKILL.md) | Routes a merge or rebase through a quick or deep mode according to the affected behavior and risk. | Applies proportionate inspection and validation without losing the decision record. |
 | A merge is large or both branches changed the same flow | [`merge-conductor`](./merge-conductor/SKILL.md) | Maps textual and semantic conflicts, guides resolution in stages, and compares the result with both original branches. | Helps catch regressions even when Git reports no conflict. |
 
 The original `interactive-session` skill was written by [Sidnei Araújo Júnior](https://github.com/sidnei-junior). Gerson Dantas translated it into English.
@@ -86,6 +89,12 @@ Then install **only the plugin you want**:
 You can also select **Gerson's My Skills** in the ChatGPT desktop app's Plugins Directory and install one plugin there. The Go plugin already includes the general review and proof skills, so you do not need the general review plugin alongside it. Installing both review plugins would provide duplicate copies of those shared skills.
 
 These packages are distributed through this GitHub repository's marketplace. They have not been submitted to the public OpenAI Plugins Directory. The top-level skill folders remain the source copies; when a source skill changes, the copies in every affected plugin need to be updated together.
+
+## Choosing tool groups
+
+The marketplace installs plugins individually. For Codex, a trusted repository can also enable or disable a local marketplace plugin in its `.codex/config.toml` using `[plugins."plugin-name@gerson-my-skills"]` and `enabled = true` or `false`. Keep organization-specific plugins in a private repository or workspace. A project setting chooses tools for that project; it does not switch the signed-in account or a service's credentials. Review which account is connected to each service before a workflow writes externally.
+
+The personal group can include guided explanations and the general or Go review plugin. An organization group can add its own private workflows in its repository. Install the Go review plugin alone when it covers the review task, since it already bundles the general review and proof skills.
 
 ## Usage
 

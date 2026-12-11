@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apresentação com roteiro"
+  short_description: "Slides enxutos e roteiro em janelas sincronizadas"
+  default_prompt: "Use $apresentacao-com-roteiro para criar slides resumidos com roteiro de fala, referências e visão do apresentador sincronizada."

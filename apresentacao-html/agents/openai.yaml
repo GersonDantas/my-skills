@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apresentação HTML"
+  short_description: "Apresentações claras com leitura por rolagem"
+  default_prompt: "Use $apresentacao-html para transformar esta conversa em uma apresentação HTML clara e fácil de ler no celular."
